@@ -3,6 +3,9 @@ extends Node3D
 const PlayerScript = preload("res://scripts/player.gd")
 const CharacterVisualScript = preload("res://scripts/character_visual.gd")
 const WORLD_HALF := 22.0
+const CAMERA_ZOOM_MIN := 7.0
+const CAMERA_ZOOM_MAX := 32.0
+const CAMERA_ZOOM_STEP := 1.5
 
 var player: CharacterBody3D
 var camera: Camera3D
@@ -29,6 +32,24 @@ func _setup_input() -> void:
         var event := InputEventKey.new()
         event.physical_keycode = keys[action]
         InputMap.action_add_event(action, event)
+
+func _unhandled_input(event: InputEvent) -> void:
+    if not is_instance_valid(camera):
+        return
+    if event is InputEventMouseButton and event.pressed:
+        if event.button_index == MOUSE_BUTTON_WHEEL_UP:
+            camera.size = maxf(CAMERA_ZOOM_MIN, camera.size - CAMERA_ZOOM_STEP)
+            get_viewport().set_input_as_handled()
+        elif event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
+            camera.size = minf(CAMERA_ZOOM_MAX, camera.size + CAMERA_ZOOM_STEP)
+            get_viewport().set_input_as_handled()
+    elif event is InputEventKey and event.pressed and not event.echo:
+        if event.keycode == KEY_EQUAL or event.keycode == KEY_KP_ADD:
+            camera.size = maxf(CAMERA_ZOOM_MIN, camera.size - CAMERA_ZOOM_STEP)
+            get_viewport().set_input_as_handled()
+        elif event.keycode == KEY_MINUS or event.keycode == KEY_KP_SUBTRACT:
+            camera.size = minf(CAMERA_ZOOM_MAX, camera.size + CAMERA_ZOOM_STEP)
+            get_viewport().set_input_as_handled()
 
 func _make_lighting() -> void:
     var sun := DirectionalLight3D.new()
@@ -140,7 +161,7 @@ func _process(delta: float) -> void:
 func _make_ui() -> void:
     var layer := CanvasLayer.new()
     var label := Label.new()
-    label.text = "EVERWORLD  •  WASD to move"
+    label.text = "EVERWORLD  •  WASD to move  •  Mouse wheel to zoom"
     label.position = Vector2(22.0, 18.0)
     label.add_theme_font_size_override("font_size", 20)
     label.add_theme_color_override("font_color", Color(1.0, 0.94, 0.78))

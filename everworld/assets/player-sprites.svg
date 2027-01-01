@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="256" viewBox="0 0 192 256">
+<defs>
+ <g id="downA" stroke="#382b25" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+  <ellipse cx="24" cy="56" rx="12" ry="4" fill="#263e2d" stroke="none" opacity=".55"/>
+  <path d="M16 42h7l2 11h-9zM27 42h7l2 11h-9z" fill="#70452e"/>
+  <path d="M14 29Q24 24 34 29L35 45Q24 50 13 45Z" fill="#397db1"/>
+  <path d="M17 31l7 4 7-4-1 12H18z" fill="#5799c9" stroke="none"/>
+  <path d="M13 31Q8 34 11 43l5 1 2-10M35 31q5 3 2 12l-5 1-2-10" fill="#e5b181"/>
+  <ellipse cx="24" cy="21" rx="10" ry="11" fill="#edbe8d"/>
+  <path d="M14 20Q12 10 23 10Q36 9 35 21L31 17 25 16 19 21Z" fill="#74452d"/>
+  <path d="M17 15Q18 7 28 9L34 15 28 13 22 16Z" fill="#96603b" stroke="none"/>
+  <circle cx="20" cy="22" r="1.3" fill="#392f2a" stroke="none"/><circle cx="28" cy="22" r="1.3" fill="#392f2a" stroke="none"/>
+  <path d="M22 27q2 2 5 0" fill="none" stroke="#b66d5a" stroke-width="1"/>
+  <path d="M16 36l3 3" stroke="#e9c576" stroke-width="2"/>
+ </g>
+ <g id="downB" stroke="#382b25" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+  <ellipse cx="24" cy="56" rx="12" ry="4" fill="#263e2d" stroke="none" opacity=".55"/>
+  <path d="M13 42h7l-1 11h-8zM29 42h7l1 11h-9z" fill="#70452e"/>
+  <path d="M14 29Q24 24 34 29L35 45Q24 50 13 45Z" fill="#397db1"/>
+  <path d="M17 31l7 4 7-4-1 12H18z" fill="#5799c9" stroke="none"/>
+  <path d="M13 31Q8 34 11 43l5 1 2-10M35 31q5 3 2 12l-5 1-2-10" fill="#e5b181"/>
+  <ellipse cx="24" cy="21" rx="10" ry="11" fill="#edbe8d"/>
+  <path d="M14 20Q12 10 23 10Q36 9 35 21L31 17 25 16 19 21Z" fill="#74452d"/>
+  <path d="M17 15Q18 7 28 9L34 15 28 13 22 16Z" fill="#96603b" stroke="none"/>
+  <circle cx="20" cy="22" r="1.3" fill="#392f2a" stroke="none"/><circle cx="28" cy="22" r="1.3" fill="#392f2a" stroke="none"/>
+  <path d="M22 27q2 2 5 0" fill="none" stroke="#b66d5a" stroke-width="1"/>
+  <path d="M16 36l3 3" stroke="#e9c576" stroke-width="2"/>
+ </g>
+ <g id="leftA" stroke="#382b25" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+  <ellipse cx="24" cy="56" rx="12" ry="4" fill="#263e2d" stroke="none" opacity=".55"/>
+  <path d="M14 42h8l-1 11h-8zM27 42h7l2 11h-9z" fill="#70452e"/>
+  <path d="M15 29Q26 24 34 30L34 45Q24 50 14 45Z" fill="#397db1"/>
+  <path d="M15 31l14 2-4 11H17z" fill="#5799c9" stroke="none"/>
+  <path d="M17 31q-7 5-6 13l6 1 4-11" fill="#e5b181"/>
+  <path d="M25 21q-2-11 8-10 9 1 7 12l-4 8-13-3z" fill="#edbe8d"/>
+  <path d="M19 22Q17 10 29 9Q41 9 40 20L34 16 26 17Z" fill="#74452d"/>
+  <path d="M22 14q8-10 17-2l-5 4-9 2z" fill="#96603b" stroke="none"/>
+  <circle cx="27" cy="22" r="1.5" fill="#392f2a" stroke="none"/>
+  <path d="M27 29q4 2 7-1" fill="none" stroke="#b66d5a" stroke-width="1"/>
+  <path d="M16 37l4 2" stroke="#e9c576" stroke-width="2"/>
+ </g>
+ <g id="upA" stroke="#382b25" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+  <ellipse cx="24" cy="56" rx="12" ry="4" fill="#263e2d" stroke="none" opacity=".55"/>
+  <path d="M16 42h7l2 11h-9zM27 42h7l2 11h-9z" fill="#70452e"/>
+  <path d="M14 29Q24 24 34 29L35 46Q24 51 13 46Z" fill="#28577e"/>
+  <path d="M18 31l6 5 6-5 2 13H16z" fill="#397caf"/>
+  <path d="M14 18Q24 8 35 18L34 31Q24 35 14 30Z" fill="#87502f"/>
+  <path d="M13 22Q11 10 23 9Q37 8 36 23L31 19 25 16 18 22Z" fill="#69402c"/>
+  <path d="M19 38h10" stroke="#e0b56c" stroke-width="2"/>
+ </g>
+ <g id="upB" stroke="#382b25" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+  <ellipse cx="24" cy="56" rx="12" ry="4" fill="#263e2d" stroke="none" opacity=".55"/>
+  <path d="M12 42h8l-2 11h-8zM29 42h7l2 11h-9z" fill="#70452e"/>
+  <path d="M14 29Q24 24 34 29L35 46Q24 51 13 46Z" fill="#28577e"/>
+  <path d="M18 31l6 5 6-5 2 13H16z" fill="#397caf"/>
+  <path d="M14 18Q24 8 35 18L34 31Q24 35 14 30Z" fill="#87502f"/>
+  <path d="M13 22Q11 10 23 9Q37 8 36 23L31 19 25 16 18 22Z" fill="#69402c"/>
+  <path d="M19 38h10" stroke="#e0b56c" stroke-width="2"/>
+ </g>
+</defs>
+<!-- Down row -->
+<use href="#downA" x="0" y="0"/><use href="#downB" x="48" y="0"/><use href="#downA" x="96" y="0"/><use href="#downB" x="144" y="0"/>
+<!-- Left row -->
+<use href="#leftA" x="0" y="64"/><use href="#leftA" x="48" y="64"/><use href="#leftA" x="96" y="64"/><use href="#leftA" x="144" y="64"/>
+<!-- Right row: mirror the left-facing sprite -->
+<use href="#leftA" transform="translate(96 128) scale(-1 1)"/><use href="#leftA" transform="translate(144 128) scale(-1 1)"/><use href="#leftA" transform="translate(192 128) scale(-1 1)"/><use href="#leftA" transform="translate(240 128) scale(-1 1)"/>
+<!-- Up row -->
+<use href="#upA" x="0" y="192"/><use href="#upB" x="48" y="192"/><use href="#upA" x="96" y="192"/><use href="#upB" x="144" y="192"/>
+</svg>

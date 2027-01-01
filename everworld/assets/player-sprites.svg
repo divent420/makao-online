@@ -63,7 +63,7 @@
 <!-- Left row -->
 <use href="#leftA" x="0" y="64"/><use href="#leftA" x="48" y="64"/><use href="#leftA" x="96" y="64"/><use href="#leftA" x="144" y="64"/>
 <!-- Right row: mirror the left-facing sprite -->
-<use href="#leftA" transform="translate(96 128) scale(-1 1)"/><use href="#leftA" transform="translate(144 128) scale(-1 1)"/><use href="#leftA" transform="translate(192 128) scale(-1 1)"/><use href="#leftA" transform="translate(240 128) scale(-1 1)"/>
+<use href="#leftA" transform="translate(48 128) scale(-1 1)"/><use href="#leftA" transform="translate(96 128) scale(-1 1)"/><use href="#leftA" transform="translate(144 128) scale(-1 1)"/><use href="#leftA" transform="translate(192 128) scale(-1 1)"/>
 <!-- Up row -->
 <use href="#upA" x="0" y="192"/><use href="#upB" x="48" y="192"/><use href="#upA" x="96" y="192"/><use href="#upB" x="144" y="192"/>
 </svg>

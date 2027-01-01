@@ -11,7 +11,7 @@ export class WorldScene extends Phaser.Scene {
 
   constructor() { super("World"); }
 
-  preload() { this.load.image("grass", "assets/grass-64.png"); }
+  preload() { this.load.image("grass", "assets/grass-64.png"); this.load.image("tree", "assets/tree-128x160.png"); }
 
   create() {
     this.physics.world.setBounds(0, 0, WORLD_WIDTH, WORLD_HEIGHT);
@@ -25,12 +25,7 @@ export class WorldScene extends Phaser.Scene {
     pg.fillStyle(0x74452d); pg.fillEllipse(32, 7, 28, 12);
     pg.generateTexture("player", TILE_SIZE, TILE_SIZE); pg.destroy();
 
-    const tg = this.add.graphics();
-    tg.fillStyle(0x87502f); tg.fillRect(42, 70, 20, 48);
-    tg.fillStyle(0x245d36); tg.fillCircle(52, 48, 43);
-    tg.fillStyle(0x347c43); tg.fillCircle(35, 38, 29);
-    tg.fillStyle(0x8bd766); tg.fillCircle(28, 25, 16);
-    tg.generateTexture("tree", 104, 128); tg.destroy();
+
 
     this.player = this.physics.add.sprite(1280, 960, "player")
       .setCollideWorldBounds(true).setDepth(10).setDamping(true).setDrag(0.82).setMaxVelocity(220);

@@ -2,10 +2,8 @@ extends CharacterBody3D
 
 @export var move_speed := 6.0
 @export var acceleration := 24.0
-@export var gravity := 22.0
 
 func _physics_process(delta: float) -> void:
-    # Read physical keys directly as a reliable fallback to project InputMap actions.
     var right := Input.is_physical_key_pressed(KEY_D) or Input.get_action_strength("move_right") > 0.1
     var left := Input.is_physical_key_pressed(KEY_A) or Input.get_action_strength("move_left") > 0.1
     var back := Input.is_physical_key_pressed(KEY_S) or Input.get_action_strength("move_back") > 0.1
@@ -16,7 +14,6 @@ func _physics_process(delta: float) -> void:
         float(back) - float(forward)
     ).normalized()
 
-    # Move relative to the camera so WASD remains intuitive in the isometric view.
     var active_camera := get_viewport().get_camera_3d()
     var direction := Vector3.ZERO
     if active_camera != null:
@@ -34,10 +31,12 @@ func _physics_process(delta: float) -> void:
     velocity.x = move_toward(velocity.x, direction.x * move_speed, acceleration * delta)
     velocity.z = move_toward(velocity.z, direction.z * move_speed, acceleration * delta)
 
-    if not is_on_floor():
-        velocity.y -= gravity * delta
-    else:
-        velocity.y = 0.0
-
-    move_and_slide()
-
+    # The generated island's trimesh is blocking CharacterBody3D movement.
+    # Move horizontally directly and sample the same terrain height function
+    # to keep the character grounded without relying on that collision mesh.
+    global_position.x += velocity.x * delta
+    global_position.z += velocity.z * delta
+    var world := get_parent()
+    if world != null and world.has_method("_height_at"):
+        global_position.y = world.call("_height_at", global_position.x, global_position.z)
+    velocity.y = 0.0

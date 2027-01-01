@@ -1,6 +1,7 @@
 extends Node3D
 
 const PlayerScript = preload("res://scripts/player.gd")
+const CharacterVisualScript = preload("res://scripts/character_visual.gd")
 const WORLD_HALF := 22.0
 
 var player: CharacterBody3D
@@ -104,22 +105,18 @@ func _make_player() -> void:
     player = CharacterBody3D.new()
     player.name = "Player"
     player.set_script(PlayerScript)
-    var body := MeshInstance3D.new()
-    var capsule := CapsuleMesh.new()
-    capsule.radius = 0.42
-    capsule.height = 1.65
-    body.mesh = capsule
-    var material := StandardMaterial3D.new()
-    material.albedo_color = Color(0.82, 0.62, 0.32)
-    body.material_override = material
-    body.position.y = 0.85
-    player.add_child(body)
+
+    var visual := Node3D.new()
+    visual.name = "CharacterVisual"
+    visual.set_script(CharacterVisualScript)
+    player.add_child(visual)
+
     var collision := CollisionShape3D.new()
     var shape := CapsuleShape3D.new()
-    shape.radius = 0.42
-    shape.height = 1.65
+    shape.radius = 0.34
+    shape.height = 1.75
     collision.shape = shape
-    collision.position.y = 0.85
+    collision.position.y = 0.88
     player.add_child(collision)
     player.position = Vector3.ZERO
     add_child(player)

@@ -486,7 +486,7 @@ func _make_player() -> void:
     collision.position.y = 0.88
     player.add_child(collision)
     # Spawn in the open meadow, clear of the campfire, tents and stone ring.
-    player.position = Vector3(0, _height_at(0, 15.0) + 1.2, 15.0)
+    player.position = Vector3(0, _height_at(0, 15.0), 15.0)
     add_child(player)
 
 func _make_camera() -> void:

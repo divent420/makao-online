@@ -479,7 +479,7 @@ func _make_player() -> void:
     collision.shape = shape
     collision.position.y = 0.88
     player.add_child(collision)
-    player.position = Vector3(0, _height_at(0,0) + 0.15, 7.5)
+    player.position = Vector3(0, _height_at(0, 7.5) + 1.05, 7.5)
     add_child(player)
 
 func _make_camera() -> void:

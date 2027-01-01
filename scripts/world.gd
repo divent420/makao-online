@@ -139,6 +139,15 @@ func _make_terrain() -> void:
     var mat := StandardMaterial3D.new()
     mat.vertex_color_use_as_albedo = true
     mat.roughness = 1.0
+    # Add subtle colour variation so the meadow reads as grass rather than a flat green plane.
+    var grass_noise := FastNoiseLite.new()
+    grass_noise.seed = 2468
+    grass_noise.frequency = 0.16
+    var grass_texture := NoiseTexture2D.new()
+    grass_texture.width = 512
+    grass_texture.height = 512
+    grass_texture.noise = grass_noise
+    mat.albedo_texture = grass_texture
     visual.material_override = mat
     body.add_child(visual)
     var collision := CollisionShape3D.new()
@@ -479,7 +488,8 @@ func _make_player() -> void:
     collision.shape = shape
     collision.position.y = 0.88
     player.add_child(collision)
-    player.position = Vector3(0, _height_at(0, 7.5) + 1.05, 7.5)
+    # Spawn in the open meadow, clear of the campfire, tents and stone ring.
+    player.position = Vector3(0, _height_at(0, 15.0) + 1.2, 15.0)
     add_child(player)
 
 func _make_camera() -> void:

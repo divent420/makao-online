@@ -41,8 +41,3 @@ func _physics_process(delta: float) -> void:
 
     move_and_slide()
 
-    # Keep the character grounded on uneven terrain and report blocked movement while debugging.
-    if input_vector.length_squared() > 0.0 and get_slide_collision_count() > 0:
-        var collision := get_slide_collision(0)
-        if collision.get_normal().dot(Vector3.UP) < 0.45:
-            push_warning("Player movement blocked by: " + str(collision.get_collider()))

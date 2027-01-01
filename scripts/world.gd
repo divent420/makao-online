@@ -88,6 +88,9 @@ func _shore_radius(angle: float) -> float:
     return 32.5 + 2.8 * sin(angle * 2.0 + 0.55) + 1.7 * sin(angle * 3.0 - 0.8)
 
 func _height_at(x: float, z: float) -> float:
+    # The central camp and spawn meadow are deliberately level for reliable character physics.
+    if Vector2(x, z).length() < 19.0:
+        return 2.0 + noise.get_noise_2d(x * 0.2, z * 0.2) * 0.035
     var angle := atan2(z, x)
     var r := Vector2(x, z).length() / _shore_radius(angle)
     var inside := clampf(1.0 - r, 0.0, 1.0)

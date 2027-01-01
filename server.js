@@ -681,6 +681,28 @@ const server = http.createServer((req, res) => {
     });
   }
 
+  if (req.method === 'GET' && (url.pathname === '/everworld' || url.pathname === '/everworld/')) {
+    const file = path.join(__dirname, 'everworld', 'index.html');
+    return fs.readFile(file, (err, buf) => {
+      if (err) { res.writeHead(404); return res.end('Everworld demo not found'); }
+      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache' });
+      res.end(buf);
+    });
+  }
+
+  if (req.method === 'GET' && url.pathname.startsWith('/everworld/')) {
+    const rel = decodeURIComponent(url.pathname.slice('/everworld/'.length));
+    const base = path.resolve(__dirname, 'everworld');
+    const file = path.resolve(base, rel);
+    if (!file.startsWith(base + path.sep)) { res.writeHead(403); return res.end('forbidden'); }
+    const types = { '.html':'text/html; charset=utf-8', '.css':'text/css; charset=utf-8', '.js':'text/javascript; charset=utf-8', '.svg':'image/svg+xml' };
+    return fs.readFile(file, (err, buf) => {
+      if (err) { res.writeHead(404); return res.end('Everworld file not found'); }
+      res.writeHead(200, { 'Content-Type': types[path.extname(file).toLowerCase()] || 'application/octet-stream', 'Cache-Control':'public, max-age=3600' });
+      res.end(buf);
+    });
+  }
+
   if (req.method === 'GET' && url.pathname === '/health') {
     return send(res, 200, { ok: true, service: 'makao-online', uptimeSeconds: Math.floor(process.uptime()), timestamp: Date.now() });
   }

@@ -20,7 +20,7 @@
   const images = {
     player: loadImage("./assets/player-sprites.svg"),
     environment: loadImage("./assets/environment-sprites.svg"),
-    ground: loadImage("./assets/ground-tile.svg")
+    ground: loadImage("./assets/grass.png")
   };
 
   function loadImage(src) {
@@ -99,13 +99,16 @@
     ctx.fillStyle = "#83b961";
     ctx.fillRect(0, 0, VIEW.width, VIEW.height);
     const tile = images.ground;
-    const startX = Math.floor(cameraX / 64) * 64;
-    const startY = Math.floor(cameraY / 64) * 64;
-    for (let y = startY; y < cameraY + VIEW.height + 64; y += 64) {
-      for (let x = startX; x < cameraX + VIEW.width + 64; x += 64) {
+    const tileSize = 32; // Native grass sprite size: 32 × 32 pixels.
+    const startX = Math.floor(cameraX / tileSize) * tileSize;
+    const startY = Math.floor(cameraY / tileSize) * tileSize;
+    for (let y = startY; y < cameraY + VIEW.height + tileSize; y += tileSize) {
+      for (let x = startX; x < cameraX + VIEW.width + tileSize; x += tileSize) {
         const sx = x - cameraX;
         const sy = y - cameraY;
-        if (tile.complete && tile.naturalWidth) ctx.drawImage(tile, sx, sy, 64, 64);
+        if (tile.complete && tile.naturalWidth) {
+          ctx.drawImage(tile, sx, sy, tileSize, tileSize);
+        }
       }
     }
   }

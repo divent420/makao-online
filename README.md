@@ -51,6 +51,10 @@ Open http://localhost:3000 (or the `PORT` environment variable).
 
 See `assets/README.md`. The game logic in `makao.js` is not coupled to the visual theme settings.
 
+## Everworld browser prototype
+
+The separate walking-only forest demo lives in `everworld/`. After the server is running, open `http://localhost:3000/everworld/`. It has its own HTML, CSS, JavaScript and SVG sprite sheets; it does not replace the Makao game at `/`.
+
 ## Deployment notes
 
 Requires Node.js 22 or newer because it uses the built-in `node:sqlite` module. For production, attach persistent storage for `makao.db`; ephemeral hosting filesystems can lose account/profile/rating data and active-game snapshots after a restart or redeploy. The game uses Server-Sent Events for live updates, so the hosting provider must support long-lived HTTP responses.

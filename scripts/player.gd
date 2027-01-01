@@ -5,17 +5,23 @@ extends CharacterBody3D
 @export var gravity := 22.0
 
 func _physics_process(delta: float) -> void:
+    # Read physical keys directly as a reliable fallback to project InputMap actions.
+    var right := Input.is_physical_key_pressed(KEY_D) or Input.get_action_strength("move_right") > 0.1
+    var left := Input.is_physical_key_pressed(KEY_A) or Input.get_action_strength("move_left") > 0.1
+    var back := Input.is_physical_key_pressed(KEY_S) or Input.get_action_strength("move_back") > 0.1
+    var forward := Input.is_physical_key_pressed(KEY_W) or Input.get_action_strength("move_forward") > 0.1
+
     var input_vector := Vector2(
-        Input.get_action_strength("move_right") - Input.get_action_strength("move_left"),
-        Input.get_action_strength("move_back") - Input.get_action_strength("move_forward")
+        float(right) - float(left),
+        float(back) - float(forward)
     ).normalized()
 
-    # Move relative to the camera so W always travels toward the top of the screen.
-    var camera := get_viewport().get_camera_3d()
+    # Move relative to the camera so WASD remains intuitive in the isometric view.
+    var active_camera := get_viewport().get_camera_3d()
     var direction := Vector3.ZERO
-    if camera:
-        var camera_right := camera.global_basis.x
-        var camera_forward := -camera.global_basis.z
+    if active_camera != null:
+        var camera_right := active_camera.global_basis.x
+        var camera_forward := -active_camera.global_basis.z
         camera_right.y = 0.0
         camera_forward.y = 0.0
         camera_right = camera_right.normalized()

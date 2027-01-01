@@ -34,7 +34,7 @@ export class WorldScene extends Phaser.Scene {
     const positions = [[832,640],[1088,512],[1344,704],[1600,576],[1856,896],[704,1216],[1984,1280],[1216,1472],[1600,1536],[2112,768],[576,832],[1792,448]];
     for (const [x,y] of positions) {
       const tree = obstacles.create(x,y,"tree") as Phaser.Physics.Arcade.Sprite;
-      tree.setOrigin(0.5,0.9).setDepth(y).refreshBody();
+      tree.setOrigin(0.5,0.9).setSize(44,30).setOffset(42,126).setDepth(y).refreshBody();
     }
     this.physics.add.collider(this.player, obstacles);
     this.cameras.main.startFollow(this.player,true,0.09,0.09);

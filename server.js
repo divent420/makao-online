@@ -681,7 +681,12 @@ const server = http.createServer((req, res) => {
     });
   }
 
-  if (req.method === 'GET' && (url.pathname === '/everworld' || url.pathname === '/everworld/')) {
+  if (req.method === 'GET' && url.pathname === '/everworld') {
+    res.writeHead(301, { Location: '/everworld/' });
+    return res.end();
+  }
+
+  if (req.method === 'GET' && url.pathname === '/everworld/') {
     const file = path.join(__dirname, 'everworld', 'index.html');
     return fs.readFile(file, (err, buf) => {
       if (err) { res.writeHead(404); return res.end('Everworld demo not found'); }

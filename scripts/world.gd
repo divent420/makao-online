@@ -138,16 +138,9 @@ func _make_terrain() -> void:
     visual.mesh = mesh
     var mat := StandardMaterial3D.new()
     mat.vertex_color_use_as_albedo = true
+    mat.albedo_color = Color(1.0, 1.0, 1.0)
     mat.roughness = 1.0
-    # Add subtle colour variation so the meadow reads as grass rather than a flat green plane.
-    var grass_noise := FastNoiseLite.new()
-    grass_noise.seed = 2468
-    grass_noise.frequency = 0.16
-    var grass_texture := NoiseTexture2D.new()
-    grass_texture.width = 512
-    grass_texture.height = 512
-    grass_texture.noise = grass_noise
-    mat.albedo_texture = grass_texture
+    mat.cull_mode = BaseMaterial3D.CULL_DISABLED
     visual.material_override = mat
     body.add_child(visual)
     var collision := CollisionShape3D.new()
@@ -161,7 +154,8 @@ func _make_ocean() -> void:
     var plane := PlaneMesh.new()
     plane.size = Vector2(220.0, 220.0)
     ocean.mesh = plane
-    ocean.position.y = SEA + 0.02
+    # Keep the water safely below the island surface so it cannot cover the meadow.
+    ocean.position.y = SEA - 1.25
     var water := StandardMaterial3D.new()
     water.albedo_color = Color(0.025, 0.19, 0.27)
     water.roughness = 0.22

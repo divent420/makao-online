@@ -229,9 +229,9 @@ func _make_forest() -> void:
             var z := centre.z + sin(angle) * spread
             if Vector2(x, z).length() > 31.0 or Vector2(x, z).length() < 12.5:
                 continue
-            var scale := 0.85 + float((ti * 7 + gi) % 5) * 0.12
+            var tree_scale := 0.85 + float((ti * 7 + gi) % 5) * 0.12
             var leaf := Color(0.10, 0.29, 0.14) if gi % 2 == 0 else Color(0.16, 0.37, 0.18)
-            _make_tree(Vector3(x, _height_at(x, z), z), scale, leaf)
+            _make_tree(Vector3(x, _height_at(x, z), z), tree_scale, leaf)
     for p in [Vector2(-13,-7), Vector2(14,-10), Vector2(-15,11), Vector2(16,12), Vector2(10,18), Vector2(-8,18)]:
         _make_tree(Vector3(p.x, _height_at(p.x, p.y), p.y), 0.9, Color(0.18, 0.39, 0.19))
     for i in range(34):
@@ -262,16 +262,16 @@ func _make_campfire(at: Vector3) -> void:
     var wood := StandardMaterial3D.new()
     wood.albedo_color = Color(0.22, 0.12, 0.065)
     for a in [0.0, PI * 0.5]:
-        var log := MeshInstance3D.new()
+        var camp_log := MeshInstance3D.new()
         var cylinder := CylinderMesh.new()
         cylinder.top_radius = 0.13
         cylinder.bottom_radius = 0.13
         cylinder.height = 1.55
-        log.mesh = cylinder
-        log.material_override = wood
-        log.position.y = 0.25
-        log.rotation = Vector3(0, a, PI * 0.5)
-        fire.add_child(log)
+        camp_log.mesh = cylinder
+        camp_log.material_override = wood
+        camp_log.position.y = 0.25
+        camp_log.rotation = Vector3(0, a, PI * 0.5)
+        fire.add_child(camp_log)
     var flame := MeshInstance3D.new()
     var flame_mesh := SphereMesh.new()
     flame_mesh.radius = 0.36
@@ -492,8 +492,8 @@ func _make_camera() -> void:
     camera.projection = Camera3D.PROJECTION_ORTHOGONAL
     camera.size = 29.0
     camera.position = Vector3(14,18,14)
-    camera.look_at(Vector3.ZERO, Vector3.UP)
     add_child(camera)
+    camera.look_at(Vector3.ZERO, Vector3.UP)
     camera.current = true
 
 func _process(delta: float) -> void:

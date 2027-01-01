@@ -34,7 +34,8 @@ export class WorldScene extends Phaser.Scene {
     const positions = [[832,640],[1088,512],[1344,704],[1600,576],[1856,896],[704,1216],[1984,1280],[1216,1472],[1600,1536],[2112,768],[576,832],[1792,448]];
     for (const [x,y] of positions) {
       const tree = obstacles.create(x,y,"tree") as Phaser.Physics.Arcade.Sprite;
-      tree.setOrigin(0.5,0.9).setSize(44,30).setOffset(42,126).setDepth(y).refreshBody();
+      tree.setOrigin(0.5,0.9).setDepth(y).refreshBody();
+      tree.setSize(44,30).setOffset(42,126);
     }
     this.physics.add.collider(this.player, obstacles);
     this.cameras.main.startFollow(this.player,true,0.09,0.09);
@@ -44,8 +45,8 @@ export class WorldScene extends Phaser.Scene {
     this.cursors = kb.createCursorKeys();
     this.wasd = kb.addKeys({up:"W",down:"S",left:"A",right:"D"}) as typeof this.wasd;
 
-    this.add.text(16,16,"EVERWORLD  •  GREENWOOD",{fontFamily:"Arial",fontSize:"13px",color:"#f3ead2",backgroundColor:"#17251cdd",padding:{x:10,y:8}}).setScrollFactor(0).setDepth(100);
-    this.add.text(16,54,"WASD / arrow keys to move  •  64px tiles",{fontSize:"11px",color:"#d0d7b8",backgroundColor:"#17251cbb",padding:{x:8,y:6}}).setScrollFactor(0).setDepth(100);
+    this.add.text(16,16,"EVERWORLD  •  GREENWOOD",{fontFamily:"Arial",fontSize:"13px",color:"#f3ead2",backgroundColor:"#17251cdd",padding:{x:10,y:8}}).setScrollFactor(0).setDepth(10000);
+    this.add.text(16,54,"WASD / arrow keys to move  •  64px tiles",{fontSize:"11px",color:"#d0d7b8",backgroundColor:"#17251cbb",padding:{x:8,y:6}}).setScrollFactor(0).setDepth(10000);
   }
 
   update() {
@@ -56,5 +57,6 @@ export class WorldScene extends Phaser.Scene {
     let x=Number(right)-Number(left), y=Number(down)-Number(up);
     if(x||y){const length=Math.hypot(x,y);x/=length;y/=length;}
     this.player.setVelocity(x*220,y*220);
+    this.player.setDepth(this.player.y+22);
   }
 }

@@ -410,7 +410,7 @@ func _make_camp() -> void:
 func _make_path() -> void:
     var points := [Vector2(0,7), Vector2(0.5,10), Vector2(1,13), Vector2(0.5,16), Vector2(-0.5,19), Vector2(-1,22), Vector2(-1.5,25)]
     for i in range(points.size()):
-        var p := points[i]
+        var p: Vector2 = points[i]
         var stone := MeshInstance3D.new()
         var mesh := BoxMesh.new()
         mesh.size = Vector3(2.4, 0.12, 1.9)
